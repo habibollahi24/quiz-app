@@ -1,10 +1,12 @@
 <div
-  class="flex-col shadow-sm rounded-2xl md:w-1/2 mx-auto px-2 md:px-6 py-6 space-y-2"
+  class="flex-col shadow-xs rounded-2xl md:w-1/2 mx-auto px-2 md:px-6 py-6 space-y-2"
 >
-  <h2 class="badge badge-dash badge-primary">
-    Question {{ quizStore.currentQuestionIndex() + 1 }} /
-    {{ quizStore.questions().length }}
-  </h2>
+  <div class="aura aura-sm text-primary">
+    <h2 class="btn">
+      Question {{ quizStore.currentQuestionIndex() + 1 }} /
+      {{ quizStore.questions().length }}
+    </h2>
+  </div>
   <div class="flex items-end py-4 gap-x-3">
     <div class="text-3xl font-thin opacity-80 tabular-nums">
       {{ quizStore.currentQuestionIndex() + 1 }}
@@ -15,20 +17,21 @@
     </h2>
   </div>
   @for (answer of quizStore.currentQuestion().fourOptions; track $index) {
-    <div class="list bg-base-100 shadow-xs">
-      <label class="flex items-center gap-2 p-1 cursor-pointer">
-        <div class="text-2xl font-thin opacity-50 tabular-nums mr-4">
+    <div class="list bg-base-100">
+      <label class="flex items-center gap-2 p-1 cursor-pointer italic">
+        <div class="text-2xl font-thin opacity-50 tabular-nums mr-4 italic">
           {{ $index + 1 }}
         </div>
         <input
           type="radio"
-          class="radio radio-neutral cursor-pointer size-4 opacity-70"
+          class="radio radio-primary radio-sm cursor-pointer opacity-70"
           [checked]="quizStore.currentAnswer() === $index"
           (change)="quizStore.addToAnswerSheet($index)"
         />
         {{ answer }}
       </label>
     </div>
+    <div class="divider"></div>
   }
 
   <app-navigation-buttons></app-navigation-buttons>
