@@ -1,0 +1,14 @@
+<div class="p-2">
+  <h1 class="text-3xl font-semibold py-8 text-center italic">Quiz App</h1>
+  @switch (quizStore.status()) {
+    @case ("idle") {
+      <app-question></app-question>
+    }
+    @case ("grading") {
+      <app-grading></app-grading>
+    }
+    @case ("completed") {
+      <app-done></app-done>
+    }
+  }
+</div>

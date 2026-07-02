@@ -1,0 +1,21 @@
+<div
+  class="flex-col shadow-sm rounded-2xl md:w-1/2 mx-auto space-y-4 text-center py-16 justify-center items-center"
+>
+  <h2 class="text-4xl font-light">
+    Quiz Finished <span class="text-3xl">😎</span>
+  </h2>
+  <p class="badge badge-soft badge-success block mx-auto">
+    Your Score: {{ quizStore.scoreNumber() }} /
+    {{ quizStore.questions().length }}
+  </p>
+  <div
+    class="radial-progress bg-green-500 text-white border-green-500 border-4"
+    style="--value: {{ quizStore.scorePercent() }} ; --thickness: 5px;"
+    role="progressbar"
+  >
+    {{ quizStore.scorePercent() }}%
+  </div>
+  <button (click)="quizStore.resetQuiz()" class="btn btn-neutral block mx-auto">
+    Re Quiz
+  </button>
+</div>
